@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kanuvu Academy secondary School LMS</title>
+<style>
+/* General Body */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    background: linear-gradient(135deg, #4A90E2, #50E3C2);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Login Card */
+#loginSection {
+    background: #fff;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    text-align: center;
+    width: 320px;
+}
+
+/* Login Image */
+.login-image {
+    width: 120px;
+    height: 120px;
+    margin-bottom: 15px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #4A90E2;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.login-image:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #4A90E2;
+}
+
+/* Login Heading */
+#loginSection h2 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+/* Input Fields */
+#loginSection input {
+    width: 100%;
+    padding: 12px 15px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+/* Input Hover & Focus */
+#loginSection input:hover,
+#loginSection input:focus {
+    border-color: #4A90E2;
+    box-shadow: 0 0 5px #4A90E2;
+    outline: none;
+}
+
+/* Login Button */
+#loginSection button {
+    width: 100%;
+    padding: 12px;
+    background: #4A90E2;
+    color: white;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* Button Hover Effect */
+#loginSection button:hover {
+    background: #357ABD;
+    transform: scale(1.05);
+}
+
+/* Error Message */
+#errorMsg {
+    color: red;
+    margin-top: 10px;
+}
+
+/* Hide LMS initially */
+#lms {
+    display: none;
+}
+
+/* Basic LMS Styling */
+header {
+    background-color: #004aad;
+    color: white;
+    padding: 10px;
+    text-align: center;
+}
+nav {
+    background-color: #333;
+}
+nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+}
+nav li {
+    flex: 1;
+}
+nav a {
+    display: block;
+    text-decoration: none;
+    color: white;
+    text-align: center;
+    padding: 10px;
+}
+nav a:hover {
+    background-color: #575757;
+}
+main {
+    padding: 20px;
+}
+section {
+    display: none;
+}
+section.active {
+    display: block;
+}
+
+/* Timetable Styling */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+table, th, td {
+    border: 1px solid #004aad;
+}
+th, td {
+    padding: 10px;
+    text-align: center;
+}
+th {
+    background-color: #004aad;
+    color: white;
+}
+tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+tr:hover {
+    background-color: #d0e4f5;
+}
+
+footer {
+    text-align: center;
+    padding: 10px;
+    background-color: #004aad;
+    color: white;
+}
+
+/* Chat Styling */
+#chat-box {
+    border: 1px solid #004aad;
+    padding: 10px;
+    width: 100%;
+    max-width: 600px;
+    background-color: #f9f9f9;
+}
+#messages {
+    height: 200px;
+    overflow-y: auto;
+    border: 1px solid #ccc;
+    padding: 5px;
+    margin-bottom: 10px;
+    background-color: #fff;
+}
+.message {
+    padding: 5px;
+    margin-bottom: 5px;
+    border-radius: 5px;
+    background-color: #d0e4f5;
+}
+#chat-input {
+    width: 70%;
+    padding: 8px;
+    margin-right: 5px;
+}
+button {
+    padding: 8px 12px;
+    background-color: #004aad;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+button:hover {
+    background-color: #002f6c;
+}
+</style>
+</head>
+<body>
+
+<!-- Login Section -->
+<section id="loginSection" class="active">
+    <img src="ChatGPT Image Nov 18, 2025, 03_24_29 PM.png" alt="Westlands Mountain View School Logo" class="login-image">
+    <h2>Login to LMS</h2>
+    <input type="text" id="username" placeholder="Enter username" required><br>
+    <input type="password" id="password" placeholder="Enter password" required><br>
+    <button onclick="login()">Login</button>
+    <p id="errorMsg"></p>
+</section>
+
+<!-- LMS Sections -->
+<div id="lms">
+<header>
+    <h1> Kanuvu Academy secondary School LMS</h1>
+    <p>Teacher: Ms Kanuvu | Reg No: E221/000000/2023</p>
+    <p>Contact:0742236572</p>
+</header>
+<nav>
+<ul>
+    <li><a href="#" onclick="showSection('dashboard')">Dashboard</a></li>
+    <li><a href="#" onclick="showSection('timetable')">Timetable</a></li>
+    <li><a href="#" onclick="showSection('chat')">Chat</a></li>
+    <li><a href="#" onclick="showSection('assignments')">Assignments</a></li>
+    <li><a href="#" onclick="showSection('notes')">Notes</a></li>
+    <li><a href="#" onclick="showSection('attendance')">Attendance</a></li>
+    <li><a href="#" onclick="showSection('quizzes')">Quizzes</a></li>
+    <li><a href="#" onclick="showSection('fees')">Fees</a></li>
+    <li><a href="#" onclick="logout()">Logout</a></li>
+</ul>
+</nav>
+<main>
+<!-- Dashboard -->
+<section id="dashboard" class="active">
+    <h2>Welcome to your Personal LMS</h2>
+    <p>Use the menu above to manage classes, assignments, attendance, quizzes, notes, and school fees.</p>
+    <h3>About Me</h3>
+    <p>
+        Hello! I am Ms Kanuvu, a dedicated educator at Westlands Mountain View School, Nairobi.
+        This LMS helps me manage classes efficiently, track student progress, and provide learning resources.
+    </p>
+</section>
+
+<!-- Timetable -->
+<section id="timetable">
+    <h2>Class Timetable</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Time</th>
+                <th>Monday</th>
+                <th>Tuesday</th>
+                <th>Wednesday</th>
+                <th>Thursday</th>
+                <th>Friday</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>8:00 - 9:00</td>
+                <td>English</td>
+                <td>Biology</td>
+                <td>Kiswahili</td>
+                <td>Physics</td>
+                <td>Chemistry</td>
+            </tr>
+            <tr>
+                <td>9:00 - 10:00</td>
+                <td>Kiswahili</td>
+                <td>Chemistry</td>
+                <td>English</td>
+                <td>Biology</td>
+                <td>Computer Science</td>
+            </tr>
+            <tr>
+                <td>10:00 - 11:00</td>
+                <td>Physics</td>
+                <td>Geography</td>
+                <td>Computer Science</td>
+                <td>Kiswahili</td>
+                <td>English</td>
+            </tr>
+            <tr>
+                <td>11:00 - 12:00</td>
+                <td>Chemistry</td>
+                <td>English</td>
+                <td>Physics</td>
+                <td>Computer Science</td>
+                <td>Biology</td>
+            </tr>
+            <tr>
+                <td>1:00 - 2:00</td>
+                <td>Geography</td>
+                <td>Physics</td>
+                <td>Biology</td>
+                <td>English</td>
+                <td>Kiswahili</td>
+            </tr>
+            <tr>
+                <td>2:00 - 3:00</td>
+                <td>Computer Science</td>
+                <td>Kiswahili</td>
+                <td>Chemistry</td>
+                <td>Geography</td>
+                <td>Physics</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<!-- Chat -->
+<section id="chat">
+    <h2>Class Chat</h2>
+    <div id="chat-box">
+        <div id="messages"></div>
+        <input type="text" id="chat-input" placeholder="Type your message here...">
+        <button onclick="sendMessage()">Send</button>
+    </div>
+</section>
+
+<!-- Assignments -->
+<section id="assignments">
+    <h2>Assignments & Submissions</h2>
+    
+    <p>Download or view your assignments below:</p>
+    
+    <!-- Links to PDFs -->
+    <ul>
+        <li><a href="files/assignment1.pdf" target="_blank">Assignment 1</a></li>
+        <li><a href="files/assignment2.pdf" target="_blank">Assignment 2</a></li>
+        <li><a href="files/assignment3.pdf" target="_blank">Assignment 3</a></li>
+        <li><a href="files/assignment1.pdf" target="_blank">Assignment 1</a></li>
+        <li><a href="files/assignment2.pdf" target="_blank">Assignment 2</a></li>
+        
+    </ul>
+    
+    <!-- Embedded PDF example -->
+    <h3>Preview Assignment 1:</h3>
+    <embed src="files/assignment1.pdf" type="application/pdf" width="100%" height="400px">
+    
+    <!-- Or using iframe -->
+    <!-- <iframe src="files/assignment1.pdf" width="100%" height="400px"></iframe> -->
+</section>
+
+
+<!-- Notes -->
+<section id="notes">
+    <h2>Notes</h2>
+    <p>Notes placeholder</p>
+</section>
+
+<!-- Attendance -->
+<section id="attendance">
+    <h2>Attendance</h2>
+    <p>Mark attendance for the class below:</p>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Student Name</th>
+                <th>Present</th>
+                <th>Absent</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td>Emmanuel Mwangi</td>
+                <td><input type="radio" name="student1" value="present"></td>
+                <td><input type="radio" name="student1" value="absent"></td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>Aisha Hassan</td>
+                <td><input type="radio" name="student2" value="present"></td>
+                <td><input type="radio" name="student2" value="absent"></td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>James Otieno</td>
+                <td><input type="radio" name="student3" value="present"></td>
+                <td><input type="radio" name="student3" value="absent"></td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>Faith Wanjiru</td>
+                <td><input type="radio" name="student4" value="present"></td>
+                <td><input type="radio" name="student4" value="absent"></td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>Michael Njoroge</td>
+                <td><input type="radio" name="student5" value="present"></td>
+                <td><input type="radio" name="student5" value="absent"></td>
+            </tr>
+            <tr>
+                <td>6</td>
+                <td>Grace Achieng</td>
+                <td><input type="radio" name="student6" value="present"></td>
+                <td><input type="radio" name="student6" value="absent"></td>
+            </tr>
+            <tr>
+                <td>7</td>
+                <td>Peter Kamau</td>
+                <td><input type="radio" name="student7" value="present"></td>
+                <td><input type="radio" name="student7" value="absent"></td>
+            </tr>
+            <tr>
+                <td>8</td>
+                <td>Mary Wairimu</td>
+                <td><input type="radio" name="student8" value="present"></td>
+                <td><input type="radio" name="student8" value="absent"></td>
+            </tr>
+            <tr>
+                <td>9</td>
+                <td>Daniel Ochieng</td>
+                <td><input type="radio" name="student9" value="present"></td>
+                <td><input type="radio" name="student9" value="absent"></td>
+            </tr>
+            <tr>
+                <td>10</td>
+                <td>Ruth Kamande</td>
+                <td><input type="radio" name="student10" value="present"></td>
+                <td><input type="radio" name="student10" value="absent"></td>
+            </tr>
+            <tr>
+                <td>11</td>
+                <td>John Mutua</td>
+                <td><input type="radio" name="student11" value="present"></td>
+                <td><input type="radio" name="student11" value="absent"></td>
+            </tr>
+            <tr>
+                <td>12</td>
+                <td>Linda Njeri</td>
+                <td><input type="radio" name="student12" value="present"></td>
+                <td><input type="radio" name="student12" value="absent"></td>
+            </tr>
+            <tr>
+                <td>13</td>
+                <td>Kevin Maina</td>
+                <td><input type="radio" name="student13" value="present"></td>
+                <td><input type="radio" name="student13" value="absent"></td>
+            </tr>
+            <tr>
+                <td>14</td>
+                <td>Esther Chebet</td>
+                <td><input type="radio" name="student14" value="present"></td>
+                <td><input type="radio" name="student14" value="absent"></td>
+            </tr>
+            <tr>
+                <td>15</td>
+                <td>Brian Kiptoo</td>
+                <td><input type="radio" name="student15" value="present"></td>
+                <td><input type="radio" name="student15" value="absent"></td>
+            </tr>
+            <tr>
+                <td>16</td>
+                <td>Patricia Akinyi</td>
+                <td><input type="radio" name="student16" value="present"></td>
+                <td><input type="radio" name="student16" value="absent"></td>
+            </tr>
+            <tr>
+                <td>17</td>
+                <td>David Ouma</td>
+                <td><input type="radio" name="student17" value="present"></td>
+                <td><input type="radio" name="student17" value="absent"></td>
+            </tr>
+            <tr>
+                <td>18</td>
+                <td>Joyce Wanjala</td>
+                <td><input type="radio" name="student18" value="present"></td>
+                <td><input type="radio" name="student18" value="absent"></td>
+            </tr>
+            <tr>
+                <td>19</td>
+                <td>Anthony Mwenda</td>
+                <td><input type="radio" name="student19" value="present"></td>
+                <td><input type="radio" name="student19" value="absent"></td>
+            </tr>
+            <tr>
+                <td>20</td>
+                <td>Sophia Nduta</td>
+                <td><input type="radio" name="student20" value="present"></td>
+                <td><input type="radio" name="student20" value="absent"></td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+
+<!-- Quizzes -->
+<section id="quizzes">
+    <h2>Online Quiz</h2>
+    <p>Quiz placeholder</p>
+</section>
+
+<!-- Fees -->
+<section id="fees">
+    <h2>School Fees Tracker</h2>
+    <p>Track student fees below:</p>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Student Name</th>
+                <th>Amount Paid (KSh)</th>
+                <th>Amount Due (KSh)</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td>Emmanuel Mwangi</td>
+                <td>50,000</td>
+                <td>0</td>
+                <td>Paid</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>Aisha Hassan</td>
+                <td>30,000</td>
+                <td>20,000</td>
+                <td>Pending</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>James Otieno</td>
+                <td>50,000</td>
+                <td>0</td>
+                <td>Paid</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>Faith Wanjiru</td>
+                <td>25,000</td>
+                <td>25,000</td>
+                <td>Pending</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>Michael Njoroge</td>
+                <td>50,000</td>
+                <td>0</td>
+                <td>Paid</td>
+            </tr>
+            <tr>
+                <td>6</td>
+                <td>Grace Achieng</td>
+                <td>40,000</td>
+                <td>10,000</td>
+                <td>Pending</td>
+            </tr>
+            <tr>
+                <td>7</td>
+                <td>Peter Kamau</td>
+                <td>50,000</td>
+                <td>0</td>
+                <td>Paid</td>
+            </tr>
+            <tr>
+                <td>8</td>
+                <td>Mary Wairimu</td>
+                <td>0</td>
+                <td>50,000</td>
+                <td>Pending</td>
+            </tr>
+            <tr>
+                <td>9</td>
+                <td>Daniel Ochieng</td>
+                <td>50,000</td>
+                <td>0</td>
+                <td>Paid</td>
+            </tr>
+            <tr>
+                <td>10</td>
+                <td>Ruth Kamande</td>
+                <td>20,000</td>
+                <td>30,000</td>
+                <td>Pending</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+
+</main>
+<footer>
+<p>&copy; 2025 Mountain View School</p>
+</footer>
+</div>
+
+<script>
+// Login function now accepts ANY username/password
+function login() {
+    const u = document.getElementById('username').value;
+    const p = document.getElementById('password').value;
+    if(u.trim() && p.trim()){ // accept anything
+        document.getElementById('loginSection').style.display='none';
+        document.getElementById('lms').style.display='block';
+    } else {
+        document.getElementById('errorMsg').textContent='Please enter username and password';
+    }
+}
+function logout(){
+    document.getElementById('loginSection').style.display='block';
+    document.getElementById('lms').style.display='none';
+}
+
+// Navigation
+function showSection(sectionId){
+    document.querySelectorAll('main section').forEach(s => s.classList.remove('active'));
+    document.getElementById(sectionId).classList.add('active');
+}
+
+// Chat
+function sendMessage() {
+    const input = document.getElementById("chat-input");
+    const messageText = input.value.trim();
+    if (messageText === "") return;
+
+    const messages = document.getElementById("messages");
+    const newMessage = document.createElement("div");
+    newMessage.className = "message";
+    newMessage.textContent = "You: " + messageText;
+
+    messages.appendChild(newMessage);
+    input.value = "";
+    messages.scrollTop = messages.scrollHeight; // auto-scroll
+}
+</script>
+
+</body>
+</html>
